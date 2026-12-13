@@ -1,329 +1,507 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safeer Ahmed Varikodan | Portfolio</title>
+  <title>Safeer Ahmed Varikodan</title>
+  <meta name="description" content="Safeer Ahmed Varikodan: PhD student in Computer Science at UT Dallas working on explainable AI with logic programming. Previously a data scientist at ZS Associates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    // Apply the saved or system theme before the page paints, to avoid a flash.
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
   <style>
+    /* Colours follow the al-folio theme (https://github.com/alshedivat/al-folio). */
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --muted: #6c757d;
+      --accent: #b509ac;
+      --border: rgba(0, 0, 0, 0.12);
+      --card: #ffffff;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --chip: #f3f3f5;
+    }
+    [data-theme="dark"] {
+      --bg: #1c1c1d;
+      --text: #e8e8e8;
+      --muted: #9aa0a6;
+      --accent: #2698ba;
+      --border: rgba(255, 255, 255, 0.14);
+      --card: #232325;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --chip: #2c2c2f;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 0;
-      line-height: 1.6;
-      color: #333;
+      font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      transition: background 0.2s, color 0.2s;
     }
-    header, footer {
-      background: #222;
-      color: white;
-      padding: 20px 40px;
-      text-align: center;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    strong, b { font-weight: 500; }
+
+    /* Navigation bar */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
     }
-    .container {
-      padding: 40px;
-      max-width: 1000px;
-      margin: auto;
+    .nav-inner {
+      max-width: 930px; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
     }
-    h1, h2 {
-      color: #444;
+    .brand { color: var(--text); font-size: 1.1rem; white-space: nowrap; }
+    .brand b { font-weight: 500; }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--text); font-weight: 400; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .theme-toggle {
+      background: none; border: none; cursor: pointer; color: var(--text);
+      font-size: 1rem; padding: 4px;
     }
-    .project, .experience {
-      border-bottom: 1px solid #ccc;
-      margin-bottom: 20px;
-      padding-bottom: 20px;
+    .theme-toggle:hover { color: var(--accent); }
+    .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.2rem; cursor: pointer; }
+
+    /* Page layout */
+    main { max-width: 930px; margin: 0 auto; padding: 40px 20px 20px; }
+    section { margin-bottom: 56px; }
+    h1.name { font-size: 2.6rem; font-weight: 300; margin: 0 0 4px; letter-spacing: -0.01em; }
+    h1.name b { font-weight: 700; }
+    .subtitle { color: var(--muted); margin: 0 0 24px; }
+    h2 {
+      font-size: 1.6rem; font-weight: 400; color: var(--accent);
+      margin: 0 0 20px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
     }
-    a {
-      color: #0066cc;
-      text-decoration: none;
+    h3 { font-size: 1.15rem; font-weight: 500; margin: 0; }
+    p { margin: 0 0 14px; }
+
+    .socials { display: flex; gap: 18px; font-size: 1.5rem; margin: 22px 0 6px; }
+    .socials a { color: var(--text); }
+    .socials a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Highlights row */
+    .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+    .highlight { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--card); }
+    .highlight .num { display: block; font-size: 1.35rem; font-weight: 500; color: var(--accent); line-height: 1.3; }
+    .highlight .label { font-size: 0.88rem; color: var(--muted); }
+
+    /* Project cards */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      display: flex; flex-direction: column;
+      border: 1px solid var(--border); border-radius: 8px; padding: 20px;
+      background: var(--card); box-shadow: var(--card-shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+    .card-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+      color: var(--accent); border: 1px solid var(--accent);
     }
-    .skills div {
-      flex: 1;
-      padding: 10px;
+    .card h3 { margin-bottom: 8px; }
+    .card p { font-size: 0.95rem; }
+    .card ul { margin: 0 0 12px; padding-left: 18px; font-size: 0.93rem; }
+    .card li { margin-bottom: 4px; }
+    .outcome { font-size: 0.93rem; margin-bottom: 12px; }
+    .outcome b { color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .tag { font-size: 0.78rem; padding: 2px 9px; border-radius: 12px; background: var(--chip); color: var(--text); font-weight: 400; }
+    .card-links { margin-top: 12px; font-size: 0.9rem; display: flex; gap: 16px; }
+    .card-links a { font-weight: 400; }
+
+    /* Experience timeline */
+    .job { position: relative; padding-left: 24px; margin-bottom: 30px; border-left: 2px solid var(--border); }
+    .job::before {
+      content: ""; position: absolute; left: -7px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
     }
-    ul {
-      padding-left: 20px;
-    }
-    /* Optional visual grouping for project subsections under Experience */
-    .experience .subprojects {
-      margin-top: 12px;
-      padding: 12px 16px;
-      background: #f9f9f9;
-      border: 1px solid #eee;
-      border-radius: 6px;
-    }
-    .experience .subprojects h4 {
-      margin: 0 0 8px 0;
-      color: #555;
-    }
-    .experience .subprojects .project {
-      border: none;
-      margin: 0 0 12px 0;
-      padding: 0 0 12px 0;
-    }
-    .experience .subprojects .project:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-    .education-sub {
-      margin-left: 40px;   /* pushes coursework to the right */
-      margin-top: 10px;
-      padding-left: 20px;
-      border-left: 3px solid #eee; /* optional visual cue */
+    .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+    .job-role { color: var(--muted); font-style: italic; margin-bottom: 8px; }
+    .job-dates { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+    .job ul { margin: 0 0 8px; padding-left: 18px; }
+    .job li { margin-bottom: 4px; }
+    details { margin-top: 6px; }
+    summary { cursor: pointer; color: var(--accent); font-size: 0.92rem; font-weight: 400; }
+    details .sub { margin: 12px 0 0; padding: 12px 16px; border-radius: 6px; background: var(--chip); }
+    details .sub h4 { margin: 0 0 4px; font-weight: 500; font-size: 0.98rem; }
+    details .sub + .sub { margin-top: 10px; }
+    details .sub ul { font-size: 0.93rem; margin-bottom: 0; }
+
+    /* Publications, education, skills */
+    .pubs { list-style: none; padding: 0; margin: 0; }
+    .pubs li { margin-bottom: 16px; padding-left: 14px; border-left: 3px solid var(--accent); }
+    .pubs .venue { color: var(--muted); font-size: 0.92rem; }
+    .edu { margin-bottom: 18px; }
+    .edu .job-head { margin-bottom: 2px; }
+    .edu .course { color: var(--muted); font-size: 0.92rem; }
+    .skills { display: grid; grid-template-columns: 180px 1fr; gap: 8px 18px; }
+    .skills dt { font-weight: 500; }
+    .skills dd { margin: 0; }
+
+    footer {
+      max-width: 930px; margin: 0 auto; padding: 22px 20px 40px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center;
     }
 
-
-    
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .highlights { grid-template-columns: repeat(2, 1fr); }
+      .skills { grid-template-columns: 1fr; gap: 2px; }
+      .skills dd { margin-bottom: 10px; }
+      h1.name { font-size: 2rem; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 56px; left: 0; right: 0;
+        flex-direction: column; align-items: flex-start; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px 20px 14px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { padding: 6px 0; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Safeer Ahmed Varikodan</h1>
-    <p><a href="mailto:safeerahmed.v@gmail.com">safeerahmed.v@gmail.com</a> | <a href="https://www.linkedin.com/in/safeer-varikodan-a146321aa/">LinkedIn</a> | <a href="https://github.com/safeer1999">GitHub</a></p>
-  </header>
 
-  <div class="container">
-    <section>
-      <h2>About Me</h2>
-      <p>I'm a Data Science graduate student at UT Dallas with a strong background in deploying machine learning solutions in healthcare, NLP, and document parsing. Previously a Data Science Associate Consultant at ZS Associates with multiple impactful ML deployments in pharmaceutical analytics.</p>
-    </section>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#about"><b>Safeer Ahmed</b> Varikodan</a>
+      <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#personal">personal projects</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#publications">publications</a></li>
+        <li><a href="#education">education</a></li>
+        <li><button class="theme-toggle" aria-label="Switch light or dark theme" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button></li>
+      </ul>
+    </div>
+  </nav>
 
-        <section>
-      <h2>Experience</h2>
-      <div class="experience">
-        <h3>ZS Associates – Data Science Associate Consultant (Jan 2024 - Apr 2024)</h3>
-        <p><strong>Summary:</strong> Led deployment of an oncology-therapy early adoption model for NSCLC patients, resulting in a <strong>125% sales increase in the following quarter</strong>. Delivered the solution in <strong>under 3 months</strong> while onboarding and mentoring a 4-member team. <strong>Won 2 additional projects</strong> in Bladder Cancer and Anhedonia, and <strong>directed daily client meetings</strong> to ensure on-schedule delivery.</p>
-        <div class="subprojects">
-          <h4>Projects</h4>
+  <main>
 
-          <div class="project">
-            <h3>Deploying the Early Adopter Model (Jan 2024 - Apr 2024)</h3>
-            <ul>
-              <li>Using machine learning models to predict early adopters of a drug and deploy the pipeline into the client’s production ecosystem.</li>
-              <li>Completed end-to-end deployment in 3 months.</li>
-              <li>Onboarded and mentored 3 new team members during the project.</li>
-              <li>Transformed PoC code into production-ready pipelines and integrated them with client systems.</li>
-              <li>Successfully handed over the final deployment to the client.</li>
-              <li>Outcome: Delivered a scalable, production-grade system that streamlined adoption prediction for the client.</li>
-              <li>Tech & Tools: Python, PySpark, SQL, Dataiku, GitHub, JIRA.</li>
-            </ul>
-          </div>
+    <!-- About -->
+    <section id="about">
+      <h1 class="name"><b>Safeer Ahmed</b> Varikodan</h1>
+      <p class="subtitle">PhD Student in Computer Science · The University of Texas at Dallas</p>
+
+      <p>Hi, I'm Safeer Ahmed Varikodan, a first-year PhD student in Computer Science at The University of Texas at Dallas, advised by <a href="https://personal.utdallas.edu/~gupta/">Professor Gopal Gupta</a>.</p>
+      <p>I'm interested in AI systems that can reason and explain their decisions, using logic programming. I'm currently working to extend the <a href="https://personal.utdallas.edu/~gupta/">FOLD family of rule-learning algorithms</a> from classification to regression, so that each numeric prediction comes with the rules behind it.</p>
+      <p>Outside research, I enjoy baking bread and reading legal thrillers.</p>
+
+      <div class="socials">
+        <a href="mailto:safeerahmed.v@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/safeer-varikodan-a146321aa/" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/safeer1999" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
       </div>
 
-      <div class="experience">
-        <h3>ZS Associates – Data Science Associate (Jun 2021 - Dec 2023)</h3>
-        <p><strong>Summary:</strong> Delivered <strong>7 ML/AI projects</strong> across pharmaceutical and airline clients. Built a <strong>300+ feature PySpark data pipeline in 2 months</strong>. Led R&amp;D on rareBERT achieving a <strong>60% lift over baseline</strong> for early drug adoption prediction. Trained HCP models for Botox therapy across 4 therapeutic areas with <strong>90%+ AUPRC</strong>, and presented results to clients within <strong>4 weeks</strong>.</p>
-        <!-- Mapped projects for this role -->
-        <div class="subprojects">
-          <h4>Projects</h4>
-          <div class="project">
-            <h3>Early Adopter using Feature Engineering (May 2023 - Apr 2024)</h3>
-            <ul>
-              <li>Using feature engineering and machine learning models trained on analog products to predict early adopters of a drug yet to launch</li>
-              <li>XGBoost model was used</li>
-              <li>Created 300+ features for model training</li>
-              <li>Led the hosting and deployment of the solution on Dataiku in 3 months</li>
-              <li>Outcome: Led to 125% increase in sales of newly launched product relative to its previous quarter sales</li>
-              <li>Outcome: Client sponsored projects to implement this solution in the Bladder and Neuroscience market</li>
-              <li>Tech & Tools: Dataiku-DSS, PySpark, SQL, Python, XGBoost, GitHub, JIRA</li>
-            </ul>
-          </div>
-
-          <div class="project">
-            <h3>Customer Archetype Prediction (July 2022 - Aug 2022)</h3>
-            <ul>
-              <li>Identified 7 distinct customer archetypes in the Botox market to guide client strategy.</li>
-              <li>Developed predictive models for each archetype and conducted driver analysis to uncover strong causal factors.</li>
-              <li>Addressed missing value issues in the dataset using MICE imputation for robust modeling.</li>
-              <li>Presented insights and recommendations directly to the client.</li>
-              <li>Outcome: Achieved an average Precision-Recall score above 90% across all models.</li>
-              <li>Tech & Tools: Python, XGBoost, SHAP, Jupyter Notebook.</li>
-            </ul>
-          </div>
-          <div class="project">
-            <h3>Early Adopter Prediction using Deep Learning (Jun 2021 - Dec 2022)</h3>
-            <ul>
-              <li>Predict the early adoption of a pharmaceutical product using patient journey data</li>
-              <li>Experimented with a graph based embedding model and rareBERT (variation of the original BERT model)</li>
-              <li>The models was tried on Immunology, Oncology, HIV Market</li>
-              <li>Outcome: The graph based model failed to give any desired results however rareBERT was performing 60% better than the baseline approach</li>
-              <li>Tech & Tools: PyTorch, Python, Parallel Programming, GPUs, PySpark, SQL, AWS (Redshift, EC2, EKS, SageMaker)</li>
-            </ul>
-          </div>
-
-          
-        </div>
-      </div>
-
-      <div class="experience">
-        <h3>LineupX – ML Intern (Apr 2020 - Oct 2020)</h3>
-        <p><strong>Summary:</strong> Built recruiter-assistive PoCs, including a <strong>resume parser achieving 82% section-level accuracy</strong> and a <strong>GPT-2-based job description generator</strong>. Combined computer vision, NLP, and structured parsing to deliver prototypes showcased to company leadership.</p>
-        <!-- Mapped projects for this role -->
-        <div class="subprojects">
-          <h4>Projects</h4>
-
-          <div class="project">
-            <h3>Resume Parser (Apr 2020 - Oct 2020)</h3>
-            <ul>
-              <li>Parsing Resumes, segmenting and identifying different sections of the resumes</li>
-              <li>Used Computer Vision, NLP and XML structure of the docx format for resumes</li>
-              <li>Outcome: 82% accuracy achieved for identifying all the sections accurately</li>
-              <li>Tech & Tools: SpaCy, NLTK, OpenCV, XML, AWS (Lambda, Chalice), OCR, Flask (APIs)</li>
-            </ul>
-          </div>
-
-          <div class="project">
-            <h3>Job Description Generator (Apr 2020 - Oct 2020)</h3>
-            <ul>
-              <li>Given a simple prompt of job title and generate a suitable job description for it</li>
-              <li>Used GPT-2 model fine-tuned on job description data</li>
-              <li>Outcome: The POC was presented to the founder of the company</li>
-              <li>Tech & Tools: GPT-2 (Hugging Face), Python, Tensorflow-GPU</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="experience">
-        <h3>QCRI – ML Intern (Apr 2019 - Jun 2019)</h3>
-        <p><strong>Summary:</strong> Researched deep learning approaches for gene data imputation with &gt;90% missingness. Implemented three TensorFlow models; <strong>Denoising Autoencoders achieved 76% accuracy</strong>, far surpassing alternatives (&lt;20%). Earned <strong>2nd prize for Best Summer Internship Project (2019)</strong>.</p>
-        <!-- Mapped project for this role -->
-        <div class="subprojects">
-          <h4>Projects</h4>
-
-          <div class="project">
-            <h3>Imputation of Gene Data (Apr 2019 - Jun 2019)</h3>
-            <ul>
-              <li>Gene data represented by SNPs which have more than 90% of data missing</li>
-              <li>Compare 3 different deep learning algorithms for imputation of gene data</li>
-              <li>All the model implementation was done in Tensorflow and trained on GPUs</li>
-              <li>Outcome: One Model (Denoising Autoencoders) performed significantly better (76%) than the other two methods (&lt;20%)</li>
-              <li>This project won the 2nd prize for best project of QCRI 2019 Summer Internship</li>
-              <li>Tech & Tools: Python, Tensorflow, Bash</li>
-            </ul>
-          </div>
-        </div>
+      <div class="highlights">
+        <div class="highlight"><span class="num">ICSE 2027</span><span class="label">Fuzzing demo accepted (MS thesis)</span></div>
+        <div class="highlight"><span class="num">125%</span><span class="label">Sales lift from an ML model I deployed at ZS</span></div>
+        <div class="highlight"><span class="num">3 years</span><span class="label">Industry data science in pharma analytics</span></div>
+        <div class="highlight"><span class="num">4.0 GPA</span><span class="label">MS in Computer Science, UT Dallas</span></div>
       </div>
     </section>
 
-    <section>
-      <h2>Projects</h2>
-      <div class="project">
-        <h3>Comparative Analysis of XGBoost and Neural Networks (Aug 2025 - Dec 2025)</h3>
-        <ul>
-          <li>Designed and conducted a comprehensive empirical study comparing XGBoost, shallow neural networks, deep neural networks, and CNNs across tabular, image, and NLP datasets.</li>
-          <li>Evaluated models on datasets spanning multiple scales and modalities, including Iris, Adult Income, Covertype, MNIST, CIFAR-10, IMDB, and Sentiment140.</li>
-          <li>Implemented feature engineering pipelines for images (raw pixels, handcrafted shape features, and merged representations) and text (TF-IDF and Word2Vec embeddings).</li>
-          <li>Performed detailed performance analysis using accuracy, precision, recall, and F1-score, highlighting when simpler tree-based models outperform neural networks.</li>
-          <li>Outcome: Demonstrated that XGBoost matches or exceeds neural network performance on most small-to-medium-scale tasks, with CNNs showing clear advantages only on complex image data.</li>
-          <li>Tech & Tools: Python, PyTorch, XGBoost, scikit-learn, pandas, NumPy, Conda.</li>
-        </ul>
-      </div>
+    <!-- Projects -->
+    <section id="projects">
+      <h2>projects</h2>
+      <div class="cards">
 
-      <div class="project">
-        <h3>Bug Discovery via Grey-box Fuzzing (June 2025 - Present)</h3>
-        <ul>
-          <li>Developed an improved benchmarking framework to evaluate fuzzers on multiple target programs.</li>
-          <li>Designed methods to explore runtime and compile-time configurations of the same target program.</li>
-          <li>Created multiple strategies for generating and testing configurations to enhance bug discovery.</li>
-          <li>Outcome: Produced a flexible benchmark that increased coverage and improved fuzzer evaluation accuracy.</li>
-          <li>Tech & Tools: AFL++, C/C++, Docker, Bash, Linux, Git, Python.</li>
-        </ul>
-      </div>
-      <div class="project">
-        <h3>Photo-Share app (Aug 2024 - Dec 2024)</h3>
-        <ul>
-          <li>Built a full-stack photo-sharing web application with user authentication, profile management, and photo upload features.</li>
-          <li>Enabled users to create and manage accounts, post photos, and share content seamlessly.</li>
-          <li>Set up a MongoDB database, backend with Express, and designed frontend with React.</li>
-          <li>Outcome: Delivered a fully functional web application demonstrating scalable CRUD operations and modern UI/UX.</li>
-          <li>Tech & Tools: React, Express, Node.js, MongoDB, JavaScript, HTML/CSS.</li>
-        </ul>
-      </div>
-      <div class="project">
-        <h3>Real Time Emotion Based Music Player Using CNN Architectures (Aug 2020 - Nov 2020)</h3>
-        <ul>
-          <li>Using an emotion detection model and music recommender to suggest the user music corresponding to the emotion the user is experiencing</li>
-          <li>The emotion detection model is a Convolutional Neural Network (CNN) which also uses pre-trained models</li>
-          <li>Once the emotion is identified appropriate music is recommended by the player demonstrated by a web app created by the team</li>
-          <li>Outcome: Our findings were published in the 2021 6th International Conference for Convergence in Technology (I2CT)</li>
-          <li>Tech & Tools: ResNet50, TensorFlow, Python</li>
-        </ul>
+        <article class="card">
+          <div class="card-meta"><span class="badge">Ongoing research</span><span>PhD · Aug 2026 – Present</span></div>
+          <h3>FOLD-Regression: Explainable Regression with Logic Rules</h3>
+          <p>The FOLD family of algorithms learns human-readable logic rules for classification, but none of them can predict a continuous value. The objective of this project is a rule-based model for regression, so that each numeric prediction comes with rules that explain it.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span class="badge">ICSE 2027 Demo</span><span>MS thesis · Jun 2025 – May 2026</span></div>
+          <h3>Bug Discovery via Grey-box Fuzzing</h3>
+          <ul>
+            <li>Built an improved benchmarking framework to evaluate fuzzers on multiple target programs.</li>
+            <li>Designed methods to explore runtime and compile-time configurations of the same target program.</li>
+            <li>Created several strategies for generating and testing configurations to find more bugs.</li>
+          </ul>
+          <p class="outcome"><b>Outcome:</b> accepted to the ICSE 2027 Demonstrations track; the benchmark increased coverage and made fuzzer evaluation more accurate.</p>
+          <div class="tags"><span class="tag">AFL++</span><span class="tag">C/C++</span><span class="tag">Docker</span><span class="tag">Bash</span><span class="tag">Python</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span class="badge">Logic programming</span><span>May 2026</span></div>
+          <h3>Rules for NSCLC Treatment</h3>
+          <p>A rule-based clinical decision support system that stages non-small cell lung cancer and recommends a treatment pathway based on NCCN guidelines.</p>
+          <ul>
+            <li>Encoded the guidelines as Prolog rules: default pathways plus exceptions (e.g. operable vs. inoperable, SABR not feasible, mediastinal upstaging).</li>
+            <li>For each patient it derives the stage, the treatment plan, the reasoning behind both, and any evaluations still missing.</li>
+            <li>A Python orchestrator (pyswip) loads patient facts, applies clinical updates, keeps an audit log, and flags restaging when the derived stage changes.</li>
+            <li>Tested on 14 patient scenarios, from Stage IA to Stage IIIA.</li>
+          </ul>
+          <div class="tags"><span class="tag">Prolog</span><span class="tag">SWI-Prolog</span><span class="tag">Python</span><span class="tag">pyswip</span></div>
+          <div class="card-links"><a href="https://github.com/safeer1999/nsclc-treatment"><i class="fa-brands fa-github"></i> Code</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span class="badge">Machine learning</span><span>Aug 2025 – Dec 2025</span></div>
+          <h3>XGBoost vs. Neural Networks: A Comparative Study</h3>
+          <ul>
+            <li>Compared XGBoost, shallow and deep neural networks, and CNNs on tabular, image and text data (Iris, Adult Income, Covertype, MNIST, CIFAR-10, IMDB, Sentiment140).</li>
+            <li>Built feature pipelines for images (raw pixels, handcrafted shape features) and text (TF-IDF, Word2Vec).</li>
+            <li>Evaluated with accuracy, precision, recall and F1.</li>
+          </ul>
+          <p class="outcome"><b>Finding:</b> XGBoost matches or beats neural networks on most small and medium tasks; CNNs win clearly only on complex images.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">scikit-learn</span></div>
+          <div class="card-links"><a href="https://github.com/safeer1999/ml-project-comparative-analysis"><i class="fa-brands fa-github"></i> Code</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span class="badge">Full stack</span><span>Aug 2024 – Dec 2024</span></div>
+          <h3>Photo-Share App</h3>
+          <ul>
+            <li>Full-stack photo-sharing web app with user accounts, profiles, photo uploads and sharing.</li>
+            <li>MongoDB database, Express/Node.js backend and React frontend.</li>
+          </ul>
+          <div class="tags"><span class="tag">React</span><span class="tag">Express</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+          <div class="card-links"><a href="https://github.com/safeer1999/wpl-photoshare_app"><i class="fa-brands fa-github"></i> Code</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span class="badge">Published · I2CT 2021</span><span>Aug 2020 – Nov 2020</span></div>
+          <h3>Real-Time Emotion-Based Music Player Using CNNs</h3>
+          <ul>
+            <li>Detects the user's emotion from their face with a CNN built on pre-trained ResNet50, then recommends matching music.</li>
+            <li>Demonstrated through a web app built by the team.</li>
+          </ul>
+          <p class="outcome"><b>Outcome:</b> published at the 6th International Conference for Convergence in Technology (I2CT 2021).</p>
+          <div class="tags"><span class="tag">TensorFlow</span><span class="tag">ResNet50</span><span class="tag">Python</span></div>
+        </article>
+
       </div>
     </section>
 
-    <section>
-      <h2>Awards & Publications</h2>
-      <ul>
-        <li><strong>6th International Conference for Convergence in Technology</strong>, Pune, India – Presented the paper "Real Time Emotion Based Music Player Using CNN Architectures" under Dr. Dinesh Naik from NIT Karnataka (Apr 2021)</li>
-        <li><strong>QCRI</strong>, Doha, Qatar – Runner up for Best Summer Internship Project (May 2019)</li>
+    <!-- Personal projects -->
+    <section id="personal">
+      <h2>personal projects</h2>
+      <p>Tools I built to run my own day: they read my Notion and email, and keep my Apple Calendar and Reminders up to date without manual steps.</p>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-meta"><span class="badge">Automation</span><span>Sep 2026 – Present</span></div>
+          <h3>Notion-Cal-Sync</h3>
+          <p>Keeps Apple Calendar (iCloud) in sync with a Notion task database: tasks with dates become calendar events and stay up to date when they are edited or deleted in Notion.</p>
+          <ul>
+            <li>Python service using the Notion API and CalDAV; runs every 15 minutes through launchd.</li>
+            <li>Idempotent by design: deterministic event IDs and content hashes, so re-runs never duplicate events.</li>
+            <li>A <code>verify</code> audit compares Notion against the live calendar and repairs drift; deletes are capped and only touch events the tool created.</li>
+            <li>Secrets stay in the macOS Keychain; logs hold counts and IDs only, never task content.</li>
+            <li>100 tests, GitHub Actions CI and a pre-commit secret scanner.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Notion API</span><span class="tag">CalDAV</span><span class="tag">launchd</span><span class="tag">GitHub Actions</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta"><span class="badge">Automation · LLM</span><span>Sep 2026 – Present</span></div>
+          <h3>Email Task Pipeline</h3>
+          <p>Turns email into to-dos. It reads new mail from two inboxes, has Claude pick out the messages that need action, and creates Apple Reminders and Calendar events for them.</p>
+          <ul>
+            <li>Reads Thunderbird's local mail store directly, so it needs no OAuth or cloud project; incremental parsing only scans new mail.</li>
+            <li>Cleans each email at ingest (HTML to text, quoted replies stripped, length capped) and filters bulk mail.</li>
+            <li>A daily scheduled Claude routine triages candidates; a script creates the reminders and events through AppleScript.</li>
+            <li>Standard library only, with end-to-end tests that run the whole pipeline against fixture mailboxes.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Claude</span><span class="tag">AppleScript</span><span class="tag">launchd</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>experience</h2>
+
+      <div class="job">
+        <div class="job-head"><h3>The University of Texas at Dallas</h3><span class="job-dates">Aug 2026 – Present</span></div>
+        <div class="job-role">Teaching Assistant</div>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>ZS Associates</h3><span class="job-dates">Jan 2024 – Apr 2024</span></div>
+        <div class="job-role">Data Science Associate Consultant</div>
+        <ul>
+          <li>Led deployment of an early-adoption model for an oncology therapy for NSCLC patients, <b>increasing sales by 125%</b> over the previous quarter.</li>
+          <li>Delivered in <b>under 3 months</b> while onboarding and mentoring 4 new team members.</li>
+          <li>Won 2 further projects for the same client, in Bladder Cancer and Anhedonia; ran daily client meetings to keep delivery on schedule.</li>
+        </ul>
+        <details>
+          <summary>Project details</summary>
+          <div class="sub">
+            <h4>Deploying the Early Adopter Model</h4>
+            <ul>
+              <li>Turned proof-of-concept code into production pipelines and integrated them with the client's systems, then handed the deployment over to the client.</li>
+              <li>Tech: Python, PySpark, SQL, Dataiku, GitHub, JIRA.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>ZS Associates</h3><span class="job-dates">Jun 2021 – Dec 2023</span></div>
+        <div class="job-role">Data Science Associate</div>
+        <ul>
+          <li>Delivered <b>7 ML/AI projects</b> for pharmaceutical and airline clients.</li>
+          <li>Built a <b>300+ feature</b> PySpark data pipeline in under 2 months.</li>
+          <li>Led R&amp;D on rareBERT, reaching a <b>60% lift over baseline</b> for predicting early drug adoption.</li>
+          <li>Trained HCP models for Botox therapy across 4 therapeutic areas with <b>90%+ AUPRC</b>, and presented results to the client within 4 weeks.</li>
+        </ul>
+        <details>
+          <summary>Project details</summary>
+          <div class="sub">
+            <h4>Early Adopter Prediction with Feature Engineering (May 2023 – Apr 2024)</h4>
+            <ul>
+              <li>Predicted early adopters of a drug yet to launch, using XGBoost and 300+ features built from analog products; hosted and deployed on Dataiku in 3 months.</li>
+              <li>Led to a 125% sales increase for the new product, and the client funded the same solution for its Bladder and Neuroscience markets.</li>
+              <li>Tech: Dataiku DSS, PySpark, SQL, Python, XGBoost.</li>
+            </ul>
+          </div>
+          <div class="sub">
+            <h4>Customer Archetype Prediction (Jul 2022 – Aug 2022)</h4>
+            <ul>
+              <li>Identified 7 customer archetypes in the Botox market, built a predictive model for each, and found key drivers with SHAP; handled missing data with MICE imputation.</li>
+              <li>Average precision-recall score above 90% across all models.</li>
+              <li>Tech: Python, XGBoost, SHAP.</li>
+            </ul>
+          </div>
+          <div class="sub">
+            <h4>Early Adopter Prediction with Deep Learning (Jun 2021 – Dec 2022)</h4>
+            <ul>
+              <li>Predicted adoption of pharmaceutical products from patient journey data in the Immunology, Oncology and HIV markets.</li>
+              <li>Compared a graph-embedding model with rareBERT, a BERT variant; rareBERT performed 60% better than the baseline.</li>
+              <li>Tech: PyTorch, PySpark, SQL, GPUs, AWS (Redshift, EC2, EKS, SageMaker).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>LineupX</h3><span class="job-dates">Apr 2020 – Oct 2020</span></div>
+        <div class="job-role">Machine Learning Intern</div>
+        <ul>
+          <li>Built a <b>resume parser</b> that identifies resume sections with 82% accuracy, combining computer vision, NLP and the docx XML structure.</li>
+          <li>Built a <b>job description generator</b> by fine-tuning GPT-2 on job descriptions; presented it to the company's founder.</li>
+        </ul>
+        <details>
+          <summary>Project details</summary>
+          <div class="sub">
+            <h4>Resume Parser</h4>
+            <ul><li>Tech: spaCy, NLTK, OpenCV, OCR, XML, Flask APIs, AWS (Lambda, Chalice).</li></ul>
+          </div>
+          <div class="sub">
+            <h4>Job Description Generator</h4>
+            <ul><li>Tech: GPT-2 (Hugging Face), Python, TensorFlow-GPU.</li></ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>Qatar Computing Research Institute (QCRI)</h3><span class="job-dates">Apr 2019 – Jun 2019</span></div>
+        <div class="job-role">Machine Learning Intern</div>
+        <ul>
+          <li>Compared 3 deep learning models for imputing gene (SNP) data with over 90% missing values.</li>
+          <li>Built a denoising autoencoder from scratch that reached <b>76% accuracy</b>, against under 20% for the alternatives.</li>
+          <li>Won <b>2nd prize for best project</b> of the 2019 summer internship.</li>
+        </ul>
+        <div class="card-links"><a href="https://github.com/safeer1999/QCRI-Deep-Learning"><i class="fa-brands fa-github"></i> Code</a></div>
+      </div>
+    </section>
+
+    <!-- Publications and awards -->
+    <section id="publications">
+      <h2>publications &amp; awards</h2>
+      <ul class="pubs">
+        <li>
+          <b>Bug discovery via grey-box fuzzing</b> (MS thesis work)<br />
+          <span class="venue">Accepted, ICSE 2027 Demonstrations track</span>
+        </li>
+        <li>
+          <b>Real Time Emotion Based Music Player Using CNN Architectures</b><br />
+          <span class="venue">6th International Conference for Convergence in Technology (I2CT), Pune, India, Apr 2021. Supervised by Dr. Dinesh Naik, NIT Karnataka.</span>
+        </li>
+        <li>
+          <b>Runner-up, Best Summer Internship Project</b><br />
+          <span class="venue">QCRI, Doha, Qatar, 2019</span>
+        </li>
       </ul>
     </section>
 
-    <section>
-      <h2>Education</h2>
-      <ul>
-        <li>
-          <strong>The University of Texas at Dallas</strong>, Dallas, Texas – MS in Computer Science (4.0 GPA), Graduating in May 2026
-          <div class="education-sub">
-            <h4>Relevant Coursework</h4>
-            <ul>
-              <li>Big Data Management </li>
-              <li>Database Design</li>
-              <li>Machine Learning</li>
-              <li>Statistical methods for Data Science</li>
-            </ul>
-          </div>
-          <br>
-        </li>
-        <li>
-          <strong>National Institute of Technology Karnataka</strong>, Mangalore – B.Tech., Information Technology (7.86 GPA), May 2021
-          <div class="education-sub">
-            <h4>Relevant Coursework</h4>
-            <ul>
-              <li>Soft Computing</li>
-              <li>Database Systems</li>
-              <li>Data Warehousing and Data Mining</li>
-              <li>Compute Vision</li>
-              <li>Information Retrieval</li>
-              <li>Foundations of Machine Learning</li>
-            </ul>
-          </div>
-          <br>
-        </li>
-      </ul>
-
-    </section>
-
-
-
-
-    <section>
-      <h2>Skills</h2>
-      <div class="skills">
-        <div>
-          <strong>Languages:</strong> Python, Java, C/C++, Bash
-        </div>
-        <div>
-          <strong>ML Libraries:</strong> TensorFlow, PyTorch, scikit-learn, OpenCV, SpaCy, NLTK
-        </div>
-        <div>
-          <strong>Data Tools:</strong> PySpark, SQL, MongoDB, Kafka, Pandas, NumPy, matplotlib
-        </div>
-        <div>
-          <strong>Web:</strong> Flask, NodeJS, Express, React
-        </div>
-        <div>
-          <strong>Cloud & DevOps:</strong> AWS, Docker, Dataiku, Git, JIRA
-        </div>
+    <!-- Education -->
+    <section id="education">
+      <h2>education</h2>
+      <div class="edu">
+        <div class="job-head"><h3>The University of Texas at Dallas</h3><span class="job-dates">Aug 2026 – Present</span></div>
+        <div>PhD in Computer Science · Advisor: Prof. Gopal Gupta</div>
+      </div>
+      <div class="edu">
+        <div class="job-head"><h3>The University of Texas at Dallas</h3><span class="job-dates">May 2026</span></div>
+        <div>MS in Computer Science · GPA 4.0</div>
+        <div class="course">Coursework: Machine Learning, Big Data Management, Database Design, Statistical Methods for Data Science</div>
+      </div>
+      <div class="edu">
+        <div class="job-head"><h3>National Institute of Technology Karnataka</h3><span class="job-dates">May 2021</span></div>
+        <div>B.Tech. in Information Technology · GPA 7.86</div>
+        <div class="course">Coursework: Foundations of Machine Learning, Soft Computing, Computer Vision, Information Retrieval, Database Systems, Data Warehousing and Data Mining</div>
       </div>
     </section>
-  </div>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, Prolog, C/C++, Java, Bash, SQL</dd>
+        <dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, XGBoost, Hugging Face, OpenCV, spaCy, NLTK</dd>
+        <dt>Data</dt><dd>PySpark, pandas, NumPy, Kafka, MongoDB, Neo4j, SQLite</dd>
+        <dt>Web</dt><dd>React, Node.js, Express, Flask</dd>
+        <dt>Tools</dt><dd>AWS, Docker, Git, GitHub Actions, Dataiku, JIRA</dd>
+      </dl>
+    </section>
+
+  </main>
 
   <footer>
-    <p>&copy; 2025 Safeer Ahmed Varikodan</p>
+    &copy; 2026 Safeer Ahmed Varikodan. Design based on <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
   </footer>
+
+  <script>
+    function toggleTheme() {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    }
+    // Close the mobile menu after a link is chosen.
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.querySelector(".nav-links").classList.remove("open");
+      });
+    });
+  </script>
 </body>
 </html>
